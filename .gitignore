@@ -1,0 +1,7 @@
+# Runtime / local-only state
+.local/
+dist/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="home.meta.title">BerryUIKI API — personal AI gateway</title>
+    <meta name="description" data-i18n-attr="content:home.meta.description" content="" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#07080c" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'"
+    />
+    <link rel="canonical" href="https://api.berryuiki.com/" />
+    <meta property="og:title" data-i18n-attr="content:home.meta.title" content="" />
+    <meta property="og:description" data-i18n-attr="content:home.meta.description" content="" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://api.berryuiki.com/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <script src="/assets/theme.js"></script>
+    <link rel="stylesheet" href="/assets/base.css" />
+    <link rel="stylesheet" href="/assets/plaza.css" />
+    <link rel="stylesheet" href="/assets/home.css" />
+    <script type="module" src="/assets/home.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="home.a11y.skip">Skip to content</a>
+
+    <header class="site-header">
+      <div class="home-wrap header-inner">
+        <a class="brand" href="#top" data-i18n-attr="aria-label:home.a11y.brandHome" aria-label="BerryUIKI API home">
+          <img src="/assets/brand/favicon.svg" alt="" width="30" height="30" />
+          <span class="brand-name">BerryUIKI</span>
+          <span class="brand-tag">API</span>
+        </a>
+        <nav class="site-nav" data-i18n-attr="aria-label:home.a11y.primaryNav" aria-label="Primary navigation">
+          <a href="#models" data-i18n="home.nav.models">Models</a>
+          <a href="#start" data-i18n="home.nav.start">Quick start</a>
+          <a href="#endpoints" data-i18n="home.nav.endpoints">Endpoints</a>
+        </nav>
+        <div class="header-right">
+          <span id="account-slot"></span>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+          </button>
+          <button class="icon-btn lang-btn" type="button" data-lang-toggle aria-label="Language">中文</button>
+          <a class="btn btn-primary header-console" href="/console/" data-i18n="home.nav.console">Console</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="home-wrap hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker" data-i18n="home.hero.kicker">PERSONAL AI GATEWAY</p>
+            <h1 class="hero-title">
+              <span data-i18n="home.hero.titleA">One key,</span>
+              <span class="accent" data-i18n="home.hero.titleB">every model on your gateway.</span>
+            </h1>
+            <p class="hero-lede" data-i18n="home.hero.lede">OpenAI-compatible and Anthropic-native endpoints behind one personal gateway.</p>
+            <div class="hero-base">
+              <span class="hero-base-label" data-i18n="home.hero.baseLabel">Base URL</span>
+              <span class="base-chip">
+                <code id="base-url">https://api.berryuiki.com</code>
+                <button class="btn btn-quiet" type="button" data-copy="base-url" data-i18n="common.copy">Copy</button>
+              </span>
+            </div>
+            <div class="hero-status">
+              <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+              <span id="status-text" data-i18n="home.hero.statusChecking">Checking gateway…</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="/console/" data-i18n="home.hero.openConsole">Open console</a>
+              <a class="btn btn-quiet btn-lg" href="#start" data-i18n="home.hero.quickStart">Quick start</a>
+            </div>
+            <p class="announcement-bar" id="announcement" hidden></p>
+          </div>
+
+          <aside class="hero-term" aria-label="GET /health">
+            <div class="term-bar">
+              <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+              <span class="term-title">GET /health</span>
+            </div>
+            <pre class="term-body">{
+  <span class="c-key">"ok"</span>: <span class="c-ok">true</span>,
+  <span class="c-key">"name"</span>: <span class="c-str">"berryuiki-api"</span>,
+  <span class="c-key">"status"</span>: <span class="c-str" id="term-status">"checking"</span>,
+  <span class="c-key">"time"</span>: <span class="c-str" id="term-time">"…"</span>
+}</pre>
+            <div class="hero-term-foot">
+              <span data-i18n="home.hero.terminalHint">Live status comes from GET /health.</span>
+              <span class="mono">api.berryuiki.com</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="models">
+        <div class="home-wrap">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="home.models.kicker">// 01 Models</p>
+            <h2 data-i18n="home.models.title">Model plaza</h2>
+            <p data-i18n="home.models.lede">Every model the gateway publishes, with the live price per 1M tokens.</p>
+          </div>
+          <div id="model-plaza"></div>
+        </div>
+      </section>
+
+      <section class="section" id="start">
+        <div class="home-wrap">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="home.start.kicker">// 02 Quick start</p>
+            <h2 data-i18n="home.start.title">First request in a minute</h2>
+            <p data-i18n="home.start.lede">Point any OpenAI or Anthropic client at the base URL and send a key from the console.</p>
+          </div>
+
+          <div class="base-row">
+            <div>
+              <span class="base-row-label" data-i18n="home.start.baseUrl">Base URL</span>
+              <code id="quick-base-url">https://api.berryuiki.com</code>
+            </div>
+            <button class="btn btn-quiet btn-sm" type="button" data-copy="quick-base-url" data-i18n="common.copy">Copy</button>
+          </div>
+
+          <div class="snippet-grid">
+            <article class="snippet-card">
+              <div class="code-head">
+                <span data-i18n="home.start.curlTitle">cURL</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy="snippet-curl" data-i18n="common.copy">Copy</button>
+              </div>
+<pre id="snippet-curl"><code>curl https://api.berryuiki.com/v1/chat/completions \
+  -H "Authorization: Bearer $BERRYUIKI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"YOUR_MODEL","messages":[{"role":"user","content":"hi"}],"stream":true}'</code></pre>
+            </article>
+
+            <article class="snippet-card">
+              <div class="code-head">
+                <span data-i18n="home.start.openaiTitle">OpenAI SDK · Python</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy="snippet-python" data-i18n="common.copy">Copy</button>
+              </div>
+<pre id="snippet-python"><code>from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.berryuiki.com/v1",
+    api_key="sk-...",
+)
+reply = client.chat.completions.create(
+    model="YOUR_MODEL",
+    messages=[{"role": "user", "content": "hi"}],
+)
+print(reply.choices[0].message.content)</code></pre>
+            </article>
+
+            <article class="snippet-card">
+              <div class="code-head">
+                <span data-i18n="home.start.claudeTitle">Claude Code / Anthropic SDK</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy="snippet-claude" data-i18n="common.copy">Copy</button>
+              </div>
+<pre id="snippet-claude"><code>export ANTHROPIC_BASE_URL=https://api.berryuiki.com
+export ANTHROPIC_AUTH_TOKEN=sk-...</code></pre>
+            </article>
+          </div>
+          <p class="section-note" data-i18n="home.start.note">Replace sk-… with a key created in the console.</p>
+        </div>
+      </section>
+
+      <section class="section" id="endpoints">
+        <div class="home-wrap">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="home.endpoints.kicker">// 03 Endpoints</p>
+            <h2 data-i18n="home.endpoints.title">Endpoints</h2>
+            <p data-i18n="home.endpoints.lede">The gateway mirrors the OpenAI and Anthropic shapes clients already expect.</p>
+          </div>
+          <div class="endpoint-grid">
+            <article class="endpoint-card">
+              <div class="endpoint-line"><span class="method method-post">POST</span><span class="endpoint-path">/v1/chat/completions</span></div>
+              <h3 data-i18n="home.endpoints.chat.title">Chat completions</h3>
+              <p data-i18n="home.endpoints.chat.body">OpenAI-compatible chat completions, streaming and non-streaming, billed on real token usage.</p>
+            </article>
+            <article class="endpoint-card">
+              <div class="endpoint-line"><span class="method method-post">POST</span><span class="endpoint-path">/v1/messages</span></div>
+              <h3 data-i18n="home.endpoints.messages.title">Native Anthropic messages</h3>
+              <p data-i18n="home.endpoints.messages.body">Anthropic Messages API passthrough for Claude Code and Anthropic SDK clients.</p>
+            </article>
+            <article class="endpoint-card">
+              <div class="endpoint-line"><span class="method method-get">GET</span><span class="endpoint-path">/v1/models</span></div>
+              <h3 data-i18n="home.endpoints.models.title">Model list</h3>
+              <p data-i18n="home.endpoints.models.body">OpenAI-compatible model list for the key that is calling; requires a valid key and balance.</p>
+            </article>
+            <article class="endpoint-card">
+              <div class="endpoint-line"><span class="method method-get">GET</span><span class="endpoint-path">/api/user/*</span></div>
+              <h3 data-i18n="home.endpoints.account.title">Account API</h3>
+              <p data-i18n="home.endpoints.account.body">Session, profile, keys, usage, billing and sessions for the signed-in console.</p>
+            </article>
+            <article class="endpoint-card">
+              <div class="endpoint-line"><span class="method method-get">GET</span><span class="endpoint-path">/api/public/*</span></div>
+              <h3 data-i18n="home.endpoints.public.title">Public API</h3>
+              <p data-i18n="home.endpoints.public.body">Site configuration and the published model catalogue; no credentials required.</p>
+            </article>
+            <article class="endpoint-card">
+              <div class="endpoint-line"><span class="method method-get">GET</span><span class="endpoint-path">/health</span></div>
+              <h3 data-i18n="home.endpoints.health.title">Health check</h3>
+              <p data-i18n="home.endpoints.health.body">Availability only: operational or degraded. No routing detail is exposed.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="home-wrap">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <img src="/assets/brand/favicon.svg" alt="" width="24" height="24" />
+            <span data-i18n="home.footer.note">Personal gateway — not a public service.</span>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="https://berryuiki.com/" rel="noopener">berryuiki.com</a>
+            <a href="https://github.com/BerryUIKI" rel="noopener">GitHub</a>
+            <a href="/console/" data-i18n="home.footer.console">Console</a>
+          </nav>
+        </div>
+        <p class="footer-base">© <span id="year">2026</span> BerryUIKI</p>
+      </div>
+    </footer>
+  </body>
+</html>
